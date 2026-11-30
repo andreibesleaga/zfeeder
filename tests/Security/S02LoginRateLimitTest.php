@@ -37,6 +37,11 @@ final class S02LoginRateLimitTest extends SecurityTestCase
         ]);
     }
 
+    /**
+     * One wrong sign-in. Each call is counted by the limiter, so two calls can answer differently.
+     *
+     * @phpstan-impure
+     */
     private function failedLogin(string $address = self::ADDRESS): ResponseInterface
     {
         return $this->sendFrom('POST', '/admin/login', $address, $this->withToken([
@@ -45,6 +50,11 @@ final class S02LoginRateLimitTest extends SecurityTestCase
         ]));
     }
 
+    /**
+     * One correct sign-in; like a wrong one it passes the limiter, so two calls can answer differently.
+     *
+     * @phpstan-impure
+     */
     private function correctLogin(string $address = self::ADDRESS): ResponseInterface
     {
         return $this->sendFrom('POST', '/admin/login', $address, $this->withToken([
