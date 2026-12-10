@@ -6,6 +6,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Fixed: the version is reported as `2.0.4`. The 2.0.4 tag was made without bumping
+  `src/Version.php`, so the 2.0.4 container image reports `2.0.3` in `/healthz`, the
+  `X-Zfeeder-Version` header and the `User-Agent`, and the release workflow stopped at its
+  version check, so 2.0.4 has no release archives. Composer installs of 2.0.4 are complete.
+
+## [2.0.4] — 2026-11-13
+
+- Security: Symfony 7.4.23 for the advisories of 4 Nov 2026 (config, filesystem, yaml,
+  http-client, html-sanitizer).
+
 ## [2.0.3] — 2026-10-30
 
 - Fixed: the version is reported correctly again. The 2.0.2 release reports `2.0.1` in `/healthz`,
@@ -141,7 +151,8 @@ Every item below is a defect of the 1.6 code, with the test that now proves it i
   `GET /refresh?key=<key>`; the 1.6 spelling `?zfrefresh=<key>` is still accepted, at
   `/refresh` and at the old `/newsfeeds/zfeeder.php` path, so an existing cron entry keeps working.
 
-[Unreleased]: https://github.com/andreibesleaga/zfeeder/compare/v2.0.3...HEAD
+[Unreleased]: https://github.com/andreibesleaga/zfeeder/compare/v2.0.4...HEAD
+[2.0.4]: https://github.com/andreibesleaga/zfeeder/compare/v2.0.3...v2.0.4
 [2.0.3]: https://github.com/andreibesleaga/zfeeder/compare/v2.0.2...v2.0.3
 [2.0.2]: https://github.com/andreibesleaga/zfeeder/compare/v2.0.1...v2.0.2
 [2.0.1]: https://github.com/andreibesleaga/zfeeder/compare/v2.0.0...v2.0.1
