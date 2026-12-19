@@ -72,6 +72,7 @@ final class PasswordHasher
     public function burn(string $plain): void
     {
         $this->decoyHash ??= $this->hash(bin2hex(random_bytes(16)));
+        // @phpstan-ignore function.resultUnused (the result is not needed: this call runs only for its timing)
         password_verify($plain, $this->decoyHash);
     }
 }
