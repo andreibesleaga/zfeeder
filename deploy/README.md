@@ -15,6 +15,6 @@ The instructions that go with these files are in [../docs/DEPLOYMENT.md](../docs
 | `fly.toml.example`, `render.yaml.example`, `k8s.yaml` | Starting points for Fly.io, Render and Kubernetes. |
 
 There is no Railway configuration file. Railway's `DOCKERFILE` builder enum no longer
-exists, and `railway.toml` is deprecated, so the service is configured with variables
+exists, and Railway no longer reads `railway.toml`, so the service is configured with variables
 instead: `RAILWAY_DOCKERFILE_PATH=deploy/Dockerfile` selects this image, and a volume
 mounted at `/var/www/data` holds the data. See [../docs/DEPLOYMENT.md](../docs/DEPLOYMENT.md).
