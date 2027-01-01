@@ -354,7 +354,8 @@ railway up
 **Railway picks the Dockerfile through a variable, not through a config file.**
 A `builder = "DOCKERFILE"` setting in `railway.toml` is not how a Dockerfile
 outside the repository root is selected; `RAILWAY_DOCKERFILE_PATH` is, and
-without it the build either uses Nixpacks or fails to find a Dockerfile. This is
+without it the build either uses Nixpacks or fails to find a Dockerfile. (Since
+2027-01-01 Railway [reads no `railway.toml` at all](https://docs.railway.com/config-as-code).) This is
 the single most common reason a Railway deployment of this image does not build.
 
 **Railway rejects a `VOLUME` instruction**, which is why `deploy/Dockerfile` has
