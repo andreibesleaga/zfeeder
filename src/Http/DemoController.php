@@ -345,6 +345,7 @@ final class DemoController
                  originally released in 2004 on
                  <a href="https://sourceforge.net/projects/zvonnews/">SourceForge</a> &middot;
                  &copy; 2003&ndash;{$year} Andrei N. Besleaga</p>
+              <p>Demonstration, provided as is. Headlines belong to their publishers. <a href="https://andreibesleaga.com/privacy/">Privacy</a></p>
             </footer>
             </body>
             </html>
